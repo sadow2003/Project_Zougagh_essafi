@@ -11,7 +11,7 @@ let obstacleImage; // 3. Variable pour l'image des obstacles
 function preload() {
   bgImage = loadImage('assets/background.png');
   leaderImg = loadImage('assets/vehicule.png'); 
-  //obstacleImage = loadImage('assets/obstacle.png'); 
+  obstacleImage = loadImage('assets/planet.svg'); 
 }
 
 // VARIABLES DU JEU

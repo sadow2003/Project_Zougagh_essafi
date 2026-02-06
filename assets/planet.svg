@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Stylized planet with rings on transparent background">
+  <defs>
+    <radialGradient id="planetGradient" cx="35%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#7AD7FF"/>
+      <stop offset="50%" stop-color="#2A9FD6"/>
+      <stop offset="100%" stop-color="#0A3B5A"/>
+    </radialGradient>
+    <radialGradient id="highlight" cx="30%" cy="25%" r="40%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Transparent background: no rect drawn -->
+
+  <!-- Stars -->
+  <g fill="#ffffff" opacity="0.9">
+    <circle cx="80" cy="120" r="3"/>
+    <circle cx="210" cy="70" r="2.5"/>
+    <circle cx="920" cy="180" r="2"/>
+    <circle cx="740" cy="60" r="2.5"/>
+    <circle cx="600" cy="200" r="1.8"/>
+    <circle cx="880" cy="420" r="2"/>
+  </g>
+
+  <!-- Planet drop shadow -->
+  <ellipse cx="512" cy="660" rx="220" ry="40" fill="#000" opacity="0.18"/>
+
+  <!-- Planet -->
+  <g filter="url(#softGlow)">
+    <circle cx="512" cy="420" r="260" fill="url(#planetGradient)" />
+    <!-- Subtle surface spots -->
+    <g fill="#ffffff" opacity="0.06">
+      <circle cx="430" cy="390" r="18"/>
+      <circle cx="565" cy="360" r="26"/>
+      <circle cx="610" cy="470" r="14"/>
+      <circle cx="470" cy="480" r="22"/>
+    </g>
+    <!-- Highlight gloss -->
+    <ellipse cx="420" cy="320" rx="120" ry="60" fill="url(#highlight)" opacity="0.9"/>
+  </g>
+
+  <!-- Rings -->
+  <g transform="translate(0,0) rotate(-18 512 420)">
+    <ellipse cx="512" cy="420" rx="420" ry="80" fill="none" stroke="#F4A261" stroke-width="18" stroke-opacity="0.25"/>
+    <ellipse cx="512" cy="420" rx="460" ry="100" fill="none" stroke="#E76F51" stroke-width="6" stroke-opacity="0.18"/>
+  </g>
+
+  <!-- Small moon -->
+  <circle cx="760" cy="300" r="36" fill="#C9D6E2" opacity="0.95"/>
+  <circle cx="748" cy="290" r="10" fill="#ffffff" opacity="0.22"/>
+
+</svg>
