@@ -29,7 +29,7 @@ Vous êtes le pilote du vaisseau **Leader** (Triangle Blanc), perdu dans un sect
 ### Commandes
 * **Souris :** Diriger le Leader.
 * **Clic Gauche :** Tirer (Le Leader et tous les Followers tirent simultanément).
-* **Touche 'L' :** Changer la formation (Mode **Snake** 🐍 vs Mode **Cluster** ☁️).
+* **Touche 'L' :** Changer la formation (Mode **Snake**  vs Mode **Cluster** ).
 * **Touche 'M' :** Activer/Désactiver le **Mode Debug** (Visualisation des vecteurs de force et zones de détection).
 * **Touche 'R' :** Recommencer la partie (Game Over).
 
