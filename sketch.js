@@ -11,7 +11,7 @@ let obstacleImage; // 3. Variable pour l'image des obstacles
 function preload() {
   bgImage = loadImage('assets/background.png');
   leaderImg = loadImage('assets/vehicule.png'); 
-  obstacleImage = loadImage('assets/obstacle.png'); 
+  //obstacleImage = loadImage('assets/obstacle.png'); 
 }
 
 // VARIABLES DU JEU
@@ -63,22 +63,11 @@ function resetGame() {
   for (let i = 0; i < 5; i++) {
     spawnWanderer();
   }
-
-  // 4. OBSTACLES
-  for (let obs of obstacles) {
-    if (obstacleImage) {
-        push();
-        imageMode(CENTER); 
-        image(obstacleImage, obs.pos.x, obs.pos.y, obs.r * 2, obs.r * 2);
-        pop();
-    } else {
-        fill(100, 200, 100, 150); noStroke();
-        circle(obs.pos.x, obs.pos.y, obs.r * 2);
-    }
-    if (debug) { 
-        noFill(); stroke(255, 255, 0); strokeWeight(2); 
-        circle(obs.pos.x, obs.pos.y, obs.r * 2);
-    }
+  for (let i = 0; i < 5; i++) {
+    obstacles.push({
+      pos: createVector(random(width), random(height)),
+      r: random(40, 80) 
+    });
   }
 }
 
@@ -106,11 +95,27 @@ function draw() {
     if (wanderers.length < 5 && frameCount % 100 === 0) spawnWanderer();
   }
 
-  // --- 1. OBSTACLES ---
   for (let obs of obstacles) {
-    fill(100, 200, 100, 150); 
-    if (debug) { stroke(255, 255, 0); strokeWeight(2); } else { noStroke(); }
-    circle(obs.pos.x, obs.pos.y, obs.r * 2);
+    
+    // Vérification de sécurité : Est-ce que l'image est bien chargée ?
+    if (obstacleImage) {
+        push();
+        imageMode(CENTER);
+        image(obstacleImage, obs.pos.x, obs.pos.y, obs.r * 2, obs.r * 2);
+        pop();
+    } else {
+        // --- FALLBACK (ROND VERT) ---
+        // Si l'image ne marche pas, on dessine le rond vert pour ne pas jouer à l'aveugle
+        fill(0, 255, 0, 150); // Vert vif
+        noStroke();
+        circle(obs.pos.x, obs.pos.y, obs.r * 2);
+    }
+
+    // DEBUG : On dessine toujours le cercle jaune en mode debug
+    if (debug) { 
+        noFill(); stroke(255, 255, 0); strokeWeight(2); 
+        circle(obs.pos.x, obs.pos.y, obs.r * 2);
+    }
   }
 
   // --- 2. ENNEMIS (CERCLES ROUGES) ---
